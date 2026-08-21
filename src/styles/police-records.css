@@ -1,0 +1,465 @@
+/* Police Records Page Styles */
+
+.police-records-page {
+  padding: 24px;
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Section */
+.police-records-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.header-content h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.header-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.records-summary {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-cyan);
+}
+
+/* Controls Section */
+.records-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background-color: var(--bg-card);
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-input);
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary-cyan);
+  box-shadow: 0 0 12px rgba(0, 184, 232, 0.2);
+}
+
+.search-icon {
+  font-size: 18px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.filters-group {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-input);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.filter-select {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.filter-select option {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+/* Results Info */
+.results-info {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+/* Records List */
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.record-card:hover {
+  border-color: var(--primary-cyan);
+  box-shadow: 0 4px 16px rgba(0, 184, 232, 0.15);
+}
+
+.record-card.expanded {
+  border-color: var(--primary-cyan);
+  box-shadow: 0 8px 24px rgba(0, 184, 232, 0.2);
+}
+
+/* Record Header */
+.record-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  cursor: pointer;
+  gap: 16px;
+}
+
+.record-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.record-title h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.status-active {
+  background-color: rgba(0, 208, 132, 0.15);
+  color: #00d084;
+}
+
+.status-available {
+  background-color: rgba(0, 168, 232, 0.15);
+  color: #00a8e8;
+}
+
+.status-responding {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+}
+
+.status-offline {
+  background-color: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+}
+
+.status-default {
+  background-color: rgba(156, 39, 176, 0.15);
+  color: #9c27b0;
+}
+
+.record-type {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.type-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-input);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.expand-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.expand-btn:hover {
+  color: var(--primary-cyan);
+}
+
+.expand-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.expand-btn svg.rotated {
+  transform: rotate(180deg);
+}
+
+/* Record Details */
+.record-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(0, 184, 232, 0.03);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-item label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.detail-item p {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 500;
+}
+
+.detail-value-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-icon {
+  font-size: 16px;
+  color: var(--primary-cyan);
+  flex-shrink: 0;
+}
+
+.vehicle-number {
+  font-family: 'Courier New', monospace;
+  background-color: var(--bg-input);
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: var(--primary-cyan) !important;
+  font-weight: 600;
+}
+
+/* Record Actions */
+.record-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.action-btn.primary {
+  background-color: var(--primary-cyan);
+  color: var(--bg-dark);
+}
+
+.action-btn.primary:hover {
+  background-color: #00b8e8;
+  box-shadow: 0 4px 12px rgba(0, 184, 232, 0.3);
+}
+
+.action-btn.secondary {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.action-btn.secondary:hover {
+  border-color: var(--primary-cyan);
+  color: var(--primary-cyan);
+  background-color: rgba(0, 184, 232, 0.1);
+}
+
+.action-btn.secondary.danger-text {
+  color: #f44336;
+}
+
+.action-btn.secondary.danger-text:hover {
+  border-color: #f44336;
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .police-records-header {
+    grid-template-columns: 1fr;
+  }
+
+  .records-summary {
+    justify-content: flex-start;
+  }
+
+  .records-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-group {
+    width: 100%;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .police-records-page {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .header-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .records-summary {
+    gap: 8px;
+  }
+
+  .summary-item {
+    padding: 8px 12px;
+  }
+
+  .summary-value {
+    font-size: 1.25rem;
+  }
+
+  .record-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .record-title {
+    width: 100%;
+  }
+
+  .expand-btn {
+    align-self: flex-end;
+    margin-top: -24px;
+  }
+
+  .action-btn {
+    min-width: auto;
+    flex: none;
+  }
+}

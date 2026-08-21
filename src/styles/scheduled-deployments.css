@@ -1,0 +1,240 @@
+/* Scheduled Deployments Styles */
+
+.scheduled-deployments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.scheduled-deployment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.scheduled-deployment-card:hover {
+  border-color: var(--primary-cyan);
+  box-shadow: 0 4px 16px rgba(0, 184, 232, 0.15);
+}
+
+/* Card Header */
+.scheduled-deployment-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(0, 184, 232, 0.08), rgba(0, 184, 232, 0.04));
+}
+
+.scheduled-deployment-card .card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.scheduled-deployment-card .card-title h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.scheduled-deployment-card .deployment-type {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(0, 184, 232, 0.15);
+  color: var(--primary-cyan);
+}
+
+.scheduled-deployment-card .card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.scheduled-deployment-card .card-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.scheduled-deployment-card .card-action-btn:hover {
+  color: var(--primary-cyan);
+  background-color: rgba(0, 184, 232, 0.1);
+}
+
+.scheduled-deployment-card .card-action-btn.delete {
+  color: #f44336;
+}
+
+.scheduled-deployment-card .card-action-btn.delete:hover {
+  color: #f44336;
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* Card Content */
+.scheduled-deployment-card .card-content {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.content-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.content-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.content-item .item-icon {
+  font-size: 16px;
+  color: var(--primary-cyan);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.content-item .label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.content-item .value {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.reason-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background-color: var(--bg-input);
+  border-radius: 4px;
+  border-left: 3px solid var(--primary-cyan);
+}
+
+.reason-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.reason-text {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* Card Footer */
+.scheduled-deployment-card .card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(0, 0, 0, 0.05);
+  font-size: 0.85rem;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.status-badge.active {
+  background-color: rgba(0, 208, 132, 0.15);
+  color: #00d084;
+}
+
+.created-date {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* Schedule Button */
+.schedule-btn {
+  background: linear-gradient(135deg, var(--primary-cyan), #0099cc);
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.schedule-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 184, 232, 0.3);
+  transform: translateY(-2px);
+}
+
+.schedule-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .scheduled-deployments-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .scheduled-deployments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-row {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduled-deployment-card .card-footer {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}

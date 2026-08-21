@@ -1,0 +1,95 @@
+// Recommended and Active Police Deployments mock data
+
+export const initialDeployments = [
+  {
+    id: 'dep-101',
+    locationId: 'loc-1',
+    locationName: 'Sitabuldi Interchange',
+    riskScore: 87,
+    riskLevel: 'CRITICAL',
+    recommendedUnits: 2,
+    priority: 'Critical',
+    reason: 'Heavy peak-hour congestion + signal jumping spike near metro interchange',
+    suggestedShift: 'Peak Evening (17:30 - 20:30)',
+    estimatedDurationHours: 2,
+    status: 'RECOMMENDED', // RECOMMENDED, ACCEPTED, DEPLOYED, DECLINED
+    declineReason: null,
+    timestamp: '10 mins ago'
+  },
+  {
+    id: 'dep-102',
+    locationId: 'loc-3',
+    locationName: 'Wardha Road (Chhatrapati Sq)',
+    riskScore: 89,
+    riskLevel: 'CRITICAL',
+    recommendedUnits: 3,
+    priority: 'Critical',
+    reason: 'Highway speed differentials & lane changing collision risks near flyover exit',
+    suggestedShift: 'Immediate Action',
+    estimatedDurationHours: 3,
+    status: 'RECOMMENDED',
+    declineReason: null,
+    timestamp: '15 mins ago'
+  },
+  {
+    id: 'dep-103',
+    locationId: 'loc-2',
+    locationName: 'Medical Square Junction',
+    riskScore: 84,
+    riskLevel: 'CRITICAL',
+    recommendedUnits: 3,
+    priority: 'Critical',
+    reason: 'Ambulance corridor obstruction & illegal auto-rickshaw parking clutter',
+    suggestedShift: 'Continuous Monitoring',
+    estimatedDurationHours: 4,
+    status: 'DEPLOYED',
+    declineReason: null,
+    timestamp: '45 mins ago',
+    assignedUnits: ['Unit P-108', 'Unit P-109']
+  },
+  {
+    id: 'dep-104',
+    locationId: 'loc-4',
+    locationName: 'Kamptee Road Flyover Entry',
+    riskScore: 78,
+    riskLevel: 'HIGH',
+    recommendedUnits: 2,
+    priority: 'High',
+    reason: 'Wrong-way commuter surge & street vendor road encroachment',
+    suggestedShift: 'Evening Ramp Control',
+    estimatedDurationHours: 2,
+    status: 'RECOMMENDED',
+    declineReason: null,
+    timestamp: '25 mins ago'
+  },
+  {
+    id: 'dep-105',
+    locationId: 'loc-6',
+    locationName: 'Cotton Market Square',
+    riskScore: 79,
+    riskLevel: 'HIGH',
+    recommendedUnits: 2,
+    priority: 'High',
+    reason: 'Wholesale freight loading congestion & handcart road blockage',
+    suggestedShift: 'Market Shift Hours',
+    estimatedDurationHours: 3,
+    status: 'RECOMMENDED',
+    declineReason: null,
+    timestamp: '30 mins ago'
+  },
+  {
+    id: 'dep-106',
+    locationId: 'loc-5',
+    locationName: 'Sadar Residency Road',
+    riskScore: 74,
+    riskLevel: 'HIGH',
+    recommendedUnits: 2,
+    priority: 'High',
+    reason: 'Double parking clutter & pedestrian crossing friction during commercial hours',
+    suggestedShift: 'Shopping Peak (18:00 - 21:00)',
+    estimatedDurationHours: 2,
+    status: 'RECOMMENDED',
+    declineReason: null,
+    timestamp: '40 mins ago'
+  }
+];
